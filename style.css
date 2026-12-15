@@ -1,0 +1,401 @@
+
+:root {
+    --primary: #356AE6;
+    --secondary: #FF8A3D;
+
+    --background: #F3F6FC;
+    --surface: #FFFFFF;
+    --text: #20304A;
+    --muted: #64748B;
+
+    --font-heading: 'Cairo', sans-serif;
+    --font-body: 'Tajawal', sans-serif;
+}
+
+[data-theme="dark"] {
+    --background: #151D2E;
+    --surface: #222F46;
+    --text: #F3F6FC;
+    --muted: #B5C1D2;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+
+#top-of-all {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    height: 70px;
+    padding: 10px 25px;
+
+    background: var(--primary);
+    color: white;
+
+    border-radius: 0 0 20px 20px;
+    box-shadow: 0 4px 15px rgba(53, 106, 230, 0.2);
+}
+
+#top-of-all h2 {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+
+    margin: 0;
+    font-size: 24px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+
+
+#menu-button {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+
+    width: 45px;
+    height: 45px;
+
+    background: var(--secondary);
+    border: none;
+    border-radius: 12px;
+
+    cursor: pointer;
+}
+
+#menu-button span {
+    width: 23px;
+    height: 3px;
+
+    background: white;
+    border-radius: 5px;
+
+    margin: 0 auto;
+}
+
+#profile-picture {
+    width: 45px;
+    height: 45px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: white;
+    color: var(--primary);
+
+    border: 3px solid var(--secondary);
+    border-radius: 50%;
+
+    font-size: 25px;
+    cursor: pointer;
+}
+
+#profile-picture,
+#menu-button {
+    transition: transform 0.3s ease;
+}
+
+#profile-picture:hover,
+#menu-button:hover {
+    transform: scale(1.12);
+}
+
+#profile-picture:active,
+#menu-button:active {
+    transform: scale(0.92);
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+
+    padding-top: 70px;
+
+    background: var(--background);
+    color: var(--text);
+    font-family: var(--font-body);
+
+    transition:
+        background-color 0.3s ease,
+        color 0.3s ease;
+}
+
+h1, h2, h3 {
+    font-family: var(--font-heading);
+}
+
+
+#cards {
+    display: flex;
+    align-items: stretch;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    width: 100%;
+    padding: 30px 15px;
+}
+
+.card-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+
+    width: 30%;
+    max-width: 450px;
+    min-width: 0;
+
+    padding: 15px;
+
+    background: var(--surface);
+    border: 2px solid #DCE5F3;
+    border-radius: 24px;
+
+    box-shadow: 0 6px 18px rgba(53, 106, 230, 0.10);
+
+    transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+
+.card-container:hover {
+    transform: scale(1.03);
+}
+
+
+.card-container img {
+    width: 95%;
+    height: auto;
+    display: block;
+    margin-top: 10px;
+    border-radius: 20px;
+}
+
+
+.card-container h3,
+.card-container p {
+    text-align: center;
+}
+
+
+.card-container button {
+    background: var(--primary);
+    color: white;
+
+    font-family: var(--font-body);
+    font-size: 17px;
+    font-weight: 700;
+
+    border: none;
+    border-radius: 12px;
+
+    padding: 10px 30px;
+    margin: 15px auto;
+
+    cursor: pointer;
+
+    transition: 0.3s ease;
+}
+
+.card-container button:hover {
+    background: var(--secondary);
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px #FF8A3D55;
+}
+
+.card-container button:active {
+    
+    transform: scale(0.95);
+}
+
+/* =========================
+   Footer
+========================= */
+
+#main-footer {
+    width: 100%;
+    margin-top: 40px;
+
+    background: #20304A;
+    color: #F3F6FC;
+
+    border-top: 5px solid var(--primary);
+}
+
+/* Footer Content */
+
+.footer-content {
+    width: 100%;
+    max-width: 1200px;
+    margin: auto;
+
+    padding: 40px 30px;
+
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 35px;
+}
+
+/* Footer Sections */
+
+.footer-section {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.footer-section h3 {
+    margin: 0 0 8px;
+
+    font-size: 20px;
+    font-weight: 800;
+
+    color: var(--secondary);
+}
+
+.footer-section p {
+    margin: 0;
+
+    font-size: 15px;
+    line-height: 1.9;
+
+    color: #DCE5F3;
+}
+
+/* Quick Links */
+
+.footer-section a:not(.whatsapp-link) {
+    color: #DCE5F3;
+    text-decoration: none;
+
+    font-size: 15px;
+
+    transition: 0.3s ease;
+}
+
+.footer-section a:not(.whatsapp-link):hover {
+    color: var(--secondary);
+    transform: translateX(-4px);
+}
+
+/* WhatsApp Icon */
+
+.whatsapp-link {
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #FFFFFF;
+    border-radius: 12px;
+
+    transition: 0.3s ease;
+}
+
+.whatsapp-link img {
+    width: 23px;
+    height: 23px;
+    display: block;
+}
+
+.whatsapp-link:hover {
+    transform: translateY(-4px) scale(1.08);
+    box-shadow: 0 5px 15px #25D36655;
+}
+
+.whatsapp-link:active {
+    transform: scale(0.92);
+}
+
+/* Footer Bottom */
+
+.footer-bottom {
+    width: 100%;
+
+    padding: 18px 15px;
+
+    text-align: center;
+
+    background: #151D2E;
+    border-top: 1px solid #FFFFFF20;
+}
+
+.footer-bottom p {
+    margin: 0;
+
+    color: #B5C1D2;
+    font-size: 13px;
+}
+
+/* =========================
+   Tablet
+========================= */
+
+@media (min-width: 601px) and (max-width: 1024px) {
+
+    .footer-content {
+        padding: 35px 25px;
+        gap: 20px;
+    }
+
+}
+
+/* =========================
+   Mobile
+========================= */
+
+@media (max-width: 600px) {
+
+    .footer-content {
+        grid-template-columns: 1fr;
+        gap: 30px;
+
+        padding: 35px 25px;
+    }
+
+    .footer-section {
+        align-items: center;
+        text-align: center;
+    }
+
+    .footer-section h3 {
+        font-size: 19px;
+    }
+
+    .footer-section p {
+        max-width: 300px;
+    }
+
+    .footer-bottom p {
+        font-size: 12px;
+    }
+
+}
+
+@media (min-width: 601px) and (max-width: 1024px) {
+    .card-container {
+        width: 46%;
+    }
+}
+
+
+@media (max-width: 600px) {
+    .card-container {
+        width: 88%;
+        max-width: 360px;
+    }
+}
