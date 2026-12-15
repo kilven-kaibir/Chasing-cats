@@ -57,7 +57,6 @@
 }
 
 
-
 #menu-button {
     display: flex;
     flex-direction: column;
@@ -83,6 +82,95 @@
 
     margin: 0 auto;
 }
+
+
+#main-menu {
+    position: relative;
+}
+
+#menu-links {
+    position: absolute;
+    top: 60px;
+    right: 0;
+
+    width: 220px;
+    padding: 12px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    background: var(--surface);
+    border: 2px solid var(--primary);
+    border-radius: 15px;
+
+    box-shadow: 0 5px 20px rgba(0, 0, 0, .15);
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+
+    transition: .3s ease;
+}
+
+#menu-links a,
+#menu-links button {
+    display: block;
+    width: 100%;
+
+    padding: 12px;
+
+    color: var(--text);
+    background: transparent;
+
+    text-decoration: none;
+    text-align: right;
+
+    font-family: var(--font-body);
+    font-size: 16px;
+    font-weight: 700;
+
+    border: none;
+    border-radius: 9px;
+
+    cursor: pointer;
+    transition: .3s ease;
+}
+
+#menu-links a:hover,
+#menu-links button:hover {
+    background: var(--primary);
+    color: white;
+    transform: translateX(-4px);
+}
+
+#menu-links.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+#theme-button {
+    position: relative;
+    display: block;
+    width: 100%;
+    text-align: right;
+    padding: 12px 12px 12px 42px;
+}
+
+#theme-icon {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    translate: 0 -50%;
+    display: inline-block;
+    transition: transform 0.4s ease;
+}
+
+#theme-icon.rotated {
+    transform: rotate(180deg);
+}
+
 
 #profile-picture {
     width: 45px;
@@ -117,6 +205,7 @@
     transform: scale(0.92);
 }
 
+
 body {
     margin: 0;
     min-height: 100vh;
@@ -128,14 +217,13 @@ body {
     font-family: var(--font-body);
 
     transition:
-        background-color 0.3s ease,
-        color 0.3s ease;
+        background-color 0.4s ease,
+        color 0.4s ease;
 }
 
 h1, h2, h3 {
     font-family: var(--font-heading);
 }
-
 
 #cards {
     display: flex;
@@ -168,11 +256,9 @@ h1, h2, h3 {
     transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-
 .card-container:hover {
-    transform: scale(1.03);
+    transform: scale(1.04);
 }
-
 
 .card-container img {
     width: 95%;
@@ -182,12 +268,10 @@ h1, h2, h3 {
     border-radius: 20px;
 }
 
-
 .card-container h3,
 .card-container p {
     text-align: center;
 }
-
 
 .card-container button {
     background: var(--primary);
@@ -215,13 +299,9 @@ h1, h2, h3 {
 }
 
 .card-container button:active {
-    
     transform: scale(0.95);
 }
 
-/* =========================
-   Footer
-========================= */
 
 #main-footer {
     width: 100%;
@@ -232,8 +312,6 @@ h1, h2, h3 {
 
     border-top: 5px solid var(--primary);
 }
-
-/* Footer Content */
 
 .footer-content {
     width: 100%;
@@ -246,8 +324,6 @@ h1, h2, h3 {
     grid-template-columns: repeat(3, 1fr);
     gap: 35px;
 }
-
-/* Footer Sections */
 
 .footer-section {
     display: flex;
@@ -274,7 +350,6 @@ h1, h2, h3 {
     color: #DCE5F3;
 }
 
-/* Quick Links */
 
 .footer-section a:not(.whatsapp-link) {
     color: #DCE5F3;
@@ -290,7 +365,6 @@ h1, h2, h3 {
     transform: translateX(-4px);
 }
 
-/* WhatsApp Icon */
 
 .whatsapp-link {
     width: 42px;
@@ -321,7 +395,6 @@ h1, h2, h3 {
     transform: scale(0.92);
 }
 
-/* Footer Bottom */
 
 .footer-bottom {
     width: 100%;
@@ -341,9 +414,6 @@ h1, h2, h3 {
     font-size: 13px;
 }
 
-/* =========================
-   Tablet
-========================= */
 
 @media (min-width: 601px) and (max-width: 1024px) {
 
@@ -352,11 +422,11 @@ h1, h2, h3 {
         gap: 20px;
     }
 
-}
+    .card-container {
+        width: 46%;
+    }
 
-/* =========================
-   Mobile
-========================= */
+}
 
 @media (max-width: 600px) {
 
@@ -384,18 +454,9 @@ h1, h2, h3 {
         font-size: 12px;
     }
 
-}
-
-@media (min-width: 601px) and (max-width: 1024px) {
-    .card-container {
-        width: 46%;
-    }
-}
-
-
-@media (max-width: 600px) {
     .card-container {
         width: 88%;
         max-width: 360px;
     }
+
 }
