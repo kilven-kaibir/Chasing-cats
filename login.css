@@ -1,0 +1,320 @@
+:root {
+    --primary: #356AE6;
+    --secondary: #FF8A3D;
+    --background: #F3F6FC;
+    --surface: #FFFFFF;
+    --text: #20304A;
+    --muted: #64748B;
+    --input-bg: #F3F6FC;
+}
+
+[data-theme="dark"] {
+    --background: #151D2E;
+    --surface: #222F46;
+    --text: #F3F6FC;
+    --muted: #B5C1D2;
+    --input-bg: #151D2E;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: var(--background);
+    font-family: 'Tajawal', sans-serif;
+    transition: background 0.4s ease;
+}
+
+#signform {
+    position: relative;
+    width: 120px;
+    height: 120px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: var(--primary);
+    padding: 3px;
+    border-radius: 20px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+#signform::before {
+    content: '';
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    background: conic-gradient(
+        from 0deg,
+        #356AE6,
+        #7FA5FF,
+        #FF8A3D,
+        #FFC18F,
+        #356AE6
+    );
+    animation: spinBorder 3s linear infinite;
+    z-index: 0;
+}
+
+@keyframes spinBorder {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+#spin {
+    position: absolute;
+    z-index: 2;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    background: var(--primary);
+    font-family: 'Cairo', sans-serif;
+    font-size: 15px;
+    padding: 10px 8px;
+    border-radius: 15px;
+    white-space: nowrap;
+    transition: opacity 0.5s ease;
+    cursor: pointer;
+}
+
+#signdiv {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 13px;
+    background-color: var(--surface);
+    border-radius: 17px;
+    padding: 22px 18px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--primary) transparent;
+}
+
+#signdiv h2 {
+    color: var(--primary);
+    font-family: 'Cairo', sans-serif;
+    font-size: 21px;
+    font-weight: 800;
+    text-align: center;
+    margin: 0 0 5px;
+}
+
+#signform label {
+    align-self: flex-start;
+    width: 90%;
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+#signform input {
+    width: 90%;
+    min-height: 44px;
+    padding: 12px 15px;
+    border-radius: 10px;
+    border: 1px solid var(--primary);
+    background: var(--input-bg);
+    color: var(--text);
+    font-family: 'Tajawal', sans-serif;
+    font-size: 16px;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+#signform input::placeholder {
+    color: var(--muted);
+}
+
+#signform input:focus {
+    border-color: var(--secondary);
+    box-shadow: 0 0 10px rgba(255, 138, 61, 0.2);
+}
+
+.password-field {
+    position: relative;
+    width: 90%;
+}
+
+.password-field input {
+    width: 100% !important;
+    padding-left: 45px !important;
+}
+
+#eye {
+    position: absolute;
+    left: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    user-select: none;
+    font-size: 18px;
+    color: var(--primary);
+}
+
+#eye:hover {
+    color: var(--secondary);
+}
+
+#forgot-password,
+#signup-link {
+    color: var(--primary);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+#forgot-password {
+    align-self: flex-start;
+    margin-right: 5%;
+}
+
+#forgot-password:hover,
+#signup-link:hover {
+    color: var(--secondary);
+}
+
+#button,
+#google-login {
+    width: 90%;
+    min-height: 44px;
+    padding: 11px;
+    border: none;
+    border-radius: 10px;
+    font-family: 'Cairo', sans-serif;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+#button {
+    background: var(--primary);
+    color: white;
+}
+
+#button:hover {
+    background: var(--secondary);
+    transform: translateY(-2px);
+}
+
+#google-login {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--muted);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+#google-login span {
+    font-size: 19px;
+    font-weight: 800;
+    color: #4285F4;
+}
+
+#google-login:hover {
+    background: var(--input-bg);
+    border-color: var(--primary);
+}
+
+.divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 90%;
+    gap: 12px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.divider::before,
+.divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--muted);
+    opacity: 0.4;
+}
+
+#signup-text {
+    color: var(--muted);
+    font-size: 13px;
+    text-align: center;
+    margin: 0;
+}
+
+#error {
+    color: #E54848;
+    font-size: 13px;
+    text-align: center;
+    margin: 0;
+}
+
+#signform label,
+#signform input,
+#signform button,
+#signdiv,
+#eye,
+#forgot-password,
+#signup-text,
+.divider {
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+#signform:hover {
+    width: min(92vw, 400px);
+    height: min(82dvh, 620px);
+}
+
+#signform:hover #spin {
+    opacity: 0;
+}
+
+#signform:hover label,
+#signform:hover input,
+#signform:hover button,
+#signform:hover #signdiv,
+#signform:hover #eye,
+#signform:hover #forgot-password,
+#signform:hover #signup-text,
+#signform:hover .divider {
+    opacity: 1;
+}
+
+@media (max-height: 600px) {
+    #signform:hover {
+        height: 90dvh;
+    }
+
+    #signdiv {
+        gap: 8px;
+        padding: 14px;
+    }
+
+    #signdiv h2 {
+        font-size: 18px;
+    }
+    
+}

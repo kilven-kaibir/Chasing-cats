@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>لوحة تحكم الكلافنة</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Tajawal:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="admin.css">
+</head>
+
+<body id="admin-page">
+
+    <header id="top-of-all">
+
+        <nav id="main-menu">
+
+            <button id="menu-button"
+                aria-label="فتح القائمة"
+                aria-expanded="false"
+                aria-controls="menu-links">
+
+                <span></span>
+                <span></span>
+                <span></span>
+
+            </button>
+
+            <div id="menu-links">
+
+                <a href="index.html">الرئيسية</a>
+
+                <button id="theme-button">
+                    <span>المظهر</span>
+                    <span id="theme-icon">🌓</span>
+                </button>
+
+                <a href="level.html" id="level-button">
+                    مستواك الإجمالي
+                </a>
+
+                <a href="admin.html" id="admin-button">
+                    لوحة التحكم
+                </a>
+
+            </div>
+
+        </nav>
+
+        <h2>لوحة تحكم الكلافنة ⚙️</h2>
+
+        <div id="profile-picture">
+            👤
+        </div>
+
+    </header>
+
+    <main id="admin-main">
+
+        <section id="admin-welcome">
+
+            <h1>أهلًا بك في لوحة التحكم</h1>
+
+            <p>
+                من هنا تقدر تتحكم في كل تفاصيل أكاديمية الكلافنة.
+            </p>
+
+        </section>
+
+        <section id="admin-sections">
+
+            <div class="admin-card">
+                <div class="admin-card-icon">📝</div>
+                <h3>إدارة الأسئلة</h3>
+                <p>إضافة وتعديل وحذف الأسئلة والاختيارات.</p>
+                <button data-section="questions-section">فتح القسم</button>
+            </div>
+
+            <div class="admin-card">
+                <div class="admin-card-icon">📋</div>
+                <h3>إدارة الاختبارات</h3>
+                <p>التحكم في اختبار الكلفنة وإتاحته للطلاب.</p>
+                <button data-section="tests-section">فتح القسم</button>
+            </div>
+
+            <div class="admin-card">
+                <div class="admin-card-icon">✍️</div>
+                <h3>تصحيح الإجابات</h3>
+                <p>مراجعة الإجابات المقالية وتصحيحها.</p>
+                <button data-section="correction-section">فتح القسم</button>
+            </div>
+
+            <div class="admin-card">
+                <div class="admin-card-icon">🏆</div>
+                <h3>إدارة النتائج</h3>
+                <p>اعتماد النتائج وإضافة الرسائل التشجيعية.</p>
+                <button data-section="results-section">فتح القسم</button>
+            </div>
+
+            <div class="admin-card">
+                <div class="admin-card-icon">👥</div>
+                <h3>إدارة الطلاب</h3>
+                <p>متابعة بيانات الطلاب ونقاطهم.</p>
+                <button data-section="students-section">فتح القسم</button>
+            </div>
+
+        </section>
+
+        <section id="questions-section" class="admin-panel" hidden>
+
+            <div class="panel-header">
+                <h2>📝 إدارة الأسئلة</h2>
+                <button class="back-button">العودة للأقسام</button>
+            </div>
+
+            <div class="question-form">
+
+                <h3 id="form-title">إضافة سؤال جديد</h3>
+
+                <label for="question-type">نوع السؤال</label>
+
+                <select id="question-type">
+                    <option value="choice">اختيار من متعدد</option>
+                    <option value="essay">سؤال مقالي</option>
+                </select>
+
+                <label for="question-text">نص السؤال</label>
+
+                <textarea
+                    id="question-text"
+                    placeholder="اكتب السؤال هنا..."
+                    rows="4"></textarea>
+
+                <div id="choices-area">
+
+                    <h3>الاختيارات</h3>
+
+                    <p>أضف الاختيارات وحدد الإجابة الصحيحة.</p>
+
+                    <div id="choices-container"></div>
+
+                    <button type="button" id="add-choice-button">
+                        + إضافة اختيار
+                    </button>
+
+                </div>
+
+                <div class="form-actions">
+
+                    <button type="button" id="save-question-button">
+                        حفظ السؤال
+                    </button>
+
+                    <button type="button" id="cancel-edit-button" hidden>
+                        إلغاء التعديل
+                    </button>
+
+                </div>
+
+                <p id="question-message"></p>
+
+            </div>
+
+            <div class="questions-list">
+
+                <h3>بنك الأسئلة</h3>
+
+                <div id="questions-count">
+                    عدد الأسئلة: 0
+                </div>
+
+                <div id="questions-container"></div>
+
+            </div>
+
+        </section>
+
+        <section id="tests-section" class="admin-panel" hidden>
+
+            <div class="panel-header">
+                <h2>📋 إدارة اختبار الكلفنة</h2>
+                <button class="back-button">العودة للأقسام</button>
+            </div>
+
+            <div class="question-form">
+
+                <h3>إعدادات الاختبار</h3>
+
+                <div id="test-settings">
+
+                    <div class="test-setting">
+                        <span>⏱️ مدة الاختبار</span>
+                        <strong>15 دقيقة</strong>
+                    </div>
+
+                    <div class="test-setting">
+                        <span>🔘 أسئلة اختيار من متعدد</span>
+                        <strong>7 أسئلة</strong>
+                    </div>
+
+                    <div class="test-setting">
+                        <span>✍️ أسئلة مقالية</span>
+                        <strong>3 أسئلة</strong>
+                    </div>
+
+                    <div class="test-setting">
+                        <span>🎯 الدرجة النهائية</span>
+                        <strong>10 نقاط</strong>
+                    </div>
+
+                </div>
+
+                <div id="test-bank-status">
+
+                    <h3>جاهزية بنك الأسئلة</h3>
+
+                    <div class="test-bank-stat">
+                        <span>أسئلة الاختيار المتاحة</span>
+                        <strong id="choice-questions-count">0</strong>
+                    </div>
+
+                    <div class="test-bank-stat">
+                        <span>الأسئلة المقالية المتاحة</span>
+                        <strong id="essay-questions-count">0</strong>
+                    </div>
+
+                    <p id="test-bank-info">
+                        يتم اختيار الأسئلة عشوائيًا عند بدء كل محاولة.
+                    </p>
+
+                </div>
+
+                <div id="test-control">
+
+                    <h3>حالة الاختبار</h3>
+
+                    <div id="test-status">
+                        الاختبار متوقف
+                    </div>
+
+                    <button type="button" id="toggle-test-button">
+                        تشغيل الاختبار
+                    </button>
+
+                    <p id="test-message"></p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+      <section id="correction-section" class="admin-panel" hidden>
+
+    <div class="panel-header">
+        <h2>✍️ تصحيح إجابات الطلاب</h2>
+        <button class="back-button">العودة للأقسام</button>
+    </div>
+
+    <div id="correction-overview">
+
+        <div class="correction-stat">
+            <span>المحاولات المنتظرة</span>
+            <strong id="pending-attempts-count">0</strong>
+        </div>
+
+        <div class="correction-stat">
+            <span>المحاولات المكتملة</span>
+            <strong id="completed-attempts-count">0</strong>
+        </div>
+
+    </div>
+
+    <div id="correction-content">
+
+        <div id="attempts-list">
+
+            <h3>المحاولات المرسلة</h3>
+
+            <div id="attempts-container">
+                <p>لا توجد محاولات حتى الآن.</p>
+            </div>
+
+        </div>
+
+        <div id="attempt-details" hidden>
+
+            <div class="panel-header">
+                <h3 id="attempt-title">تفاصيل المحاولة</h3>
+
+                <button type="button" id="back-to-attempts">
+                    العودة للمحاولات
+                </button>
+            </div>
+
+            <div id="attempt-choice-result"></div>
+
+            <div id="essay-correction-container"></div>
+
+            <div id="attempt-total-result"></div>
+
+            <button type="button" id="finish-correction-button" disabled>
+                اعتماد التصحيح النهائي
+            </button>
+
+            <p id="correction-message"></p>
+
+        </div>
+
+    </div>
+
+</section>
+       <section id="results-section" class="admin-panel" hidden>
+
+    <div class="panel-header">
+        <h2>🏆 إدارة النتائج</h2>
+        <button class="back-button">العودة للأقسام</button>
+    </div>
+
+    <div id="results-overview">
+
+        <div class="result-stat">
+            <span>الاختبارات المكتملة</span>
+            <strong id="total-completed-results">0</strong>
+        </div>
+
+        <div class="result-stat">
+            <span>متوسط الدرجات</span>
+            <strong id="average-result">0</strong>
+        </div>
+
+    </div>
+
+    <div id="results-content">
+
+        <h3>نتائج الطلاب</h3>
+
+        <div id="results-container">
+            <p>لا توجد نتائج مكتملة حتى الآن.</p>
+        </div>
+
+    </div>
+    
+    </section>
+
+        <section id="students-section" class="admin-panel" hidden>
+
+            <div class="panel-header">
+                <h2>👥 إدارة الطلاب</h2>
+                <button class="back-button">العودة للأقسام</button>
+            </div>
+
+            <p>قسم إدارة الطلاب قيد التجهيز.</p>
+
+        </section>
+
+    </main>
+
+    <script src="player-data.js"></script>
+    <script src="script.js"></script>
+    <script src="admin.js"></script>
+
+</body>
+
+</html>

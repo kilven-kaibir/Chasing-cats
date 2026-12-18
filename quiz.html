@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>اختبار الكلفنة</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Tajawal:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body id="quiz-page">
+
+    <header id="top-of-all">
+        <div id="main-menu">
+            <button id="menu-button" type="button">
+                ☰
+            </button>
+
+            <div id="menu-links">
+                <a href="index.html">الرئيسية</a>
+
+                <button id="theme-button" type="button">
+                    <span>المظهر</span>
+                    <span id="theme-icon">🌓</span>
+                </button>
+
+                <a href="level.html" id="level-button">
+                    مستواك الإجمالي
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main id="quiz-main">
+
+        <section id="quiz-intro">
+            <div id="quiz-intro-card">
+                <h1>اختبار الكلفنة 🎯</h1>
+
+                <p>
+                    مستعد تختبر معلوماتك وتضيف نقاط جديدة لرصيدك؟
+                </p>
+
+                <div id="quiz-rules">
+                    <div class="quiz-rule">
+                        <span>⏱️ مدة الاختبار</span>
+                        <strong>15 دقيقة</strong>
+                    </div>
+
+                    <div class="quiz-rule">
+                        <span>🔘 أسئلة الاختيار</span>
+                        <strong>7 أسئلة</strong>
+                    </div>
+
+                    <div class="quiz-rule">
+                        <span>✍️ الأسئلة المقالية</span>
+                        <strong>3 أسئلة</strong>
+                    </div>
+
+                    <div class="quiz-rule">
+                        <span>🏆 الدرجة النهائية</span>
+                        <strong>10 نقاط</strong>
+                    </div>
+                </div>
+
+                <p id="quiz-warning">
+                    بمجرد بدء الاختبار سيبدأ المؤقت، وعند انتهاء الوقت سيتم تسليم إجاباتك تلقائيًا.
+                </p>
+
+                <button id="start-quiz-button" type="button">
+                    ابدأ الاختبار
+                </button>
+
+                <p id="quiz-start-message"></p>
+            </div>
+        </section>
+
+        <section id="quiz-content" hidden>
+
+            <div id="quiz-top-bar">
+                <div id="quiz-timer">
+                    ⏱️ <span id="timer">15:00</span>
+                </div>
+
+                <div id="quiz-progress">
+                    السؤال <span id="current-question-number">1</span>
+                    من 10
+                </div>
+            </div>
+
+            <div id="quiz-layout">
+
+                <section id="question-area">
+
+                    <div id="question-type-label"></div>
+
+                    <h2 id="question-text"></h2>
+
+                    <div id="answer-area"></div>
+
+                    <div id="question-controls">
+                        <button id="previous-question-button" type="button">
+                            السؤال السابق
+                        </button>
+
+                        <button id="next-question-button" type="button">
+                            السؤال التالي
+                        </button>
+                    </div>
+
+                </section>
+
+                <aside id="question-navigation">
+
+                    <h3>أسئلة الاختبار</h3>
+
+                    <div id="question-numbers"></div>
+
+                    <p>
+                        يمكنك التنقل بين الأسئلة وتغيير إجاباتك قبل التسليم.
+                    </p>
+
+                </aside>
+
+            </div>
+
+            <button id="submit-quiz-button" type="button">
+                تسليم الاختبار
+            </button>
+
+        </section>
+
+        <section id="quiz-result" hidden>
+
+            <div id="quiz-result-card">
+                <h2>تم تسليم الاختبار! 🎉</h2>
+
+                <p>
+                    إجاباتك محفوظة، وفي انتظار تصحيح الأسئلة المقالية.
+                </p>
+
+                <div id="correction-status">
+                    كلفن كايبر لسه بيصحح...
+                </div>
+
+                <p id="quiz-result-message"></p>
+            </div>
+
+        </section>
+
+        <section id="quiz-history-section">
+
+            <h2>محاولاتك السابقة 📚</h2>
+
+            <div id="quiz-history"></div>
+
+        </section>
+
+    </main>
+
+    <script src="player-data.js"></script>
+    <script src="script.js"></script>
+    <script src="quiz.js"></script>
+
+</body>
+
