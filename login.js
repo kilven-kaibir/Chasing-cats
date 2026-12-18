@@ -44,7 +44,18 @@ signform.addEventListener("submit", async function(event) {
         window.location.href = "index.html";
 
     } catch (err) {
-        error.textContent = "تعذر تسجيل الدخول. راجع البريد وكلمة المرور.";
+        if (
+            err.code === "auth/invalid-credential" ||
+            err.code === "auth/wrong-password" ||
+            err.code === "auth/user-not-found"
+        ) {
+            error.textContent = "البريد الإلكتروني أو كلمة المرور غير صحيحة.";
+        } else if (err.code === "auth/too-many-requests") {
+            error.textContent = "محاولات كثيرة. حاول مرة أخرى لاحقًا.";
+        } else {
+            error.textContent = "تعذر تسجيل الدخول. حاول مرة أخرى.";
+            console.error(err);
+        }
     }
 });
 
@@ -57,5 +68,13 @@ googleLogin.addEventListener("click", async function() {
         window.location.href = "index.html";
 
     } catch (err) {
-        error.textContent = "تعذر تسجيل الدخول باستخدام Google.";
+        if (err.code === "auth/popup-closed-by-user") {
+            error.textContent = "تم إغلاق نافذة تسجيل الدخول قبل إكمال العملية.";
+        } else if (err.code === "auth/unauthorized-domain") {
+            error.textContent = "هذا الدومين غير مسموح له بتسجيل الدخول. راجع إعدادات Firebase.";
+        } else {
+            error.textContent = "تعذر تسجيل الدخول باستخدام Google. حاول مرة أخرى.";
+            console.error(err);
+        }
     }
+});
