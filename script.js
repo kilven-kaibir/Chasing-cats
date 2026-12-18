@@ -4,27 +4,21 @@ const menuLinks = document.getElementById("menu-links");
 const themeButton = document.getElementById("theme-button");
 const themeIcon = document.getElementById("theme-icon");
 
-
 menuButton.addEventListener("click", function() {
-
     menuLinks.classList.toggle("active");
-
 });
-
 
 const savedTheme = localStorage.getItem("theme");
 
 if (savedTheme === "dark") {
-
     document.documentElement.setAttribute("data-theme", "dark");
     themeIcon.classList.add("rotated");
-
 }
-
 
 themeButton.addEventListener("click", function() {
 
-    const currentTheme = document.documentElement.getAttribute("data-theme");
+    const currentTheme =
+        document.documentElement.getAttribute("data-theme");
 
     if (currentTheme === "dark") {
 
@@ -43,3 +37,40 @@ themeButton.addEventListener("click", function() {
     }
 
 });
+
+function showAchievementNotification() {
+
+    if (document.body.id !== "home-page") return;
+
+    const pendingBadges = Number(
+        localStorage.getItem("pendingBadges")
+    ) || 0;
+
+    if (pendingBadges === 0) return;
+
+    localStorage.removeItem("pendingBadges");
+
+    const message = pendingBadges === 1
+        ? "🏆 مبروك! حصلت على وسام جديد!"
+        : `🎉 مبروك! حصلت على ${pendingBadges} أوسمة جديدة!`;
+
+    const toast = document.createElement("div");
+
+    toast.className = "achievement-toast";
+    toast.textContent = message;
+
+    document.body.appendChild(toast);
+
+    setTimeout(function() {
+
+        toast.classList.add("hide");
+
+        setTimeout(function() {
+            toast.remove();
+        }, 400);
+
+    }, 3000);
+
+}
+
+showAchievementNotification();
