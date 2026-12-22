@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>تسجيل الدخول</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="login.css">
+</head>
+
+<body>
+
+    <form id="signform">
+
+        <span id="spin">تسجيل الدخول</span>
+
+        <div id="signdiv">
+
+            <h2>مرحب مرحب بيك</h2>
+
+            <label for="email">البريد الإلكتروني</label>
+            <input
+                id="email"
+                type="email"
+                placeholder="example@gmail.com"
+                autocomplete="email"
+            >
+        
+        <label for="password">كلمة المرور</label>
+
+<div class="password-field">
+    <input
+        id="password"
+        type="password"
+        placeholder="أدخل كلمة المرور"
+        autocomplete="current-password"
+    >
+    <span id="eye" class="eyec">🙈</span>
+</div>
+
+
+            <a href="#" id="forgot-password">نسيت كلمة المرور؟</a>
+
+            <p id="error"></p>
+
+            <button type="submit" id="button">
+                تسجيل الدخول
+            </button>
+
+            <div class="divider">
+                <span>أو</span>
+            </div>
+
+            <button type="button" id="google-login">
+                <span>G</span>
+                تسجيل الدخول باستخدام Google
+            </button>
+
+            <p id="signup-text">
+                ليس لديك حساب؟
+                <a href="#" id="signup-link">إنشاء حساب جديد</a>
+            </p>
+
+        </div>
+
+    </form>
+    
+    
+    <script type="module" src="login.js"></script>
+    
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>اللعبها | أكاديمية الكلافنة</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body id="game-page">
+    
+        <header id="top-of-all">
+
+       <nav id="main-menu">
+
+    <button id="menu-button"
+        aria-label="فتح القائمة"
+        aria-expanded="false"
+        aria-controls="menu-links">
+
+        <span></span>
+        <span></span>
+        <span></span>
+
+    </button>
+
+   <div id="menu-links">
+
+    <a href="index.html">الرئيسية</a>
+
+    <button id="theme-button">
+        <span>المظهر</span>
+        <span id="theme-icon">🌓</span>
+    </button>
+
+    <a href="level.html" id="level-button">
+        مستواك الإجمالي
+    </a>
+
+</div>
+</nav>
+
+        <h2>العب يلا</h2>
+
+        <div id="profile-picture">
+            👤
+        </div>
+
+    </header>
+
+    <main id="game-main">
+
+        <section id="game-entry">
+            <h1>اللعبها 🎮</h1>
+            <p>أنشئ غرفة جديدة أو ادخل غرفة أصحابك بالكود.</p>
+
+            <button type="button" id="create-room-button">
+                إنشاء غرفة
+            </button>
+
+            <button type="button" id="join-room-button">
+                ادخل بالكود
+            </button>
+
+            <form id="join-room-form" hidden>
+                <label for="room-code-input">كود الغرفة</label>
+                <input
+                    type="text"
+                    id="room-code-input"
+                    placeholder="اكتب كود الغرفة"
+                    required
+                >
+
+                <button type="submit">انضمام</button>
+            </form>
+        </section>
+        
+        <section id="game-lobby" hidden>
+
+    <h2>غرفة الانتظار</h2>
+
+    <p>كل اللاعبين بيجاوبوا على نفس السؤال في كل جولة.</p>
+
+    <div id="room-code-display">
+        <span>كود الغرفة:</span>
+        <strong id="room-code-value">------</strong>
+    </div>
+
+    <div id="room-settings" hidden>
+        <h3>إعدادات الغرفة</h3>
+
+        <label for="question-count">عدد الأسئلة</label>
+ <div id="question-count">
+    <button type="button" class="count-button active" data-count="10" aria-pressed="true">10</button>
+    <button type="button" class="count-button" data-count="15" aria-pressed="false">15</button>
+    <button type="button" class="count-button" data-count="20" aria-pressed="false">20</button>
+</div>
+
+<label for="answer-time">وقت الإجابة بالثواني</label>
+<input type="number" id="answer-time" min="1" step="1" value="30" required>
+    </div>
+
+    <div id="room-players">
+        <h3>اللاعبون</h3>
+        <p>عدد اللاعبين: <span id="player-count">0</span></p>
+        <ul id="player-list"></ul>
+    </div>
+
+    <p id="waiting-message">انتظار الباقي...</p>
+
+    <button type="button" id="start-game-button" hidden>
+        الكل جاهز
+    </button>
+
+</section>
+
+<section id="game-play" hidden>
+    <h2>الجولة <span id="round-number">1</span></h2>
+
+<div class="round-time">
+    
+    <p>
+        الوقت المتبقي:
+        <strong id="round-timer">30</strong> ثانية
+    </p>
+
+    <div class="time-track">
+        <div id="time-progress"></div>
+    </div>
+</div>
+
+    <h3 id="game-question-text"></h3>
+
+    <div id="game-choices"></div>
+
+    <p id="game-answer-status"></p>
+</section>
+
+    </main>
+
+    <script src="player-data.js"></script>
+    <script src="script.js"></script>
+    <script src="game.js"></script>
+
+</body>
+</html>
