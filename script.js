@@ -78,3 +78,25 @@ function showAchievementNotification() {
 }
 
 showAchievementNotification();
+
+const profilePicture = document.getElementById("profile-picture");
+
+if (profilePicture && document.body.id !== "home-page") {
+    const backButton = document.createElement("button");
+
+    backButton.type = "button";
+    backButton.id = "back-button";
+    backButton.textContent = "➜";
+    backButton.setAttribute("aria-label", "الرجوع للصفحة السابقة");
+    backButton.title = "رجوع";
+
+    profilePicture.replaceWith(backButton);
+
+    backButton.addEventListener("click", function() {
+        if (document.referrer && window.history.length > 1) {
+            window.history.back();
+        } else {
+            window.location.href = "index.html";
+        }
+    });
+}
