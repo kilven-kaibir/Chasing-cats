@@ -1931,3 +1931,28 @@ h3 {
     transform: translateY(-3px);
     box-shadow: 0 6px 16px rgb(0 0 0 / 15%);
 }
+
+#back-button {
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background: white;
+    color: var(--primary);
+    border: 3px solid var(--secondary);
+    border-radius: 50%;
+    font-size: 26px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+#back-button:hover {
+    transform: scale(1.12);
+}
+
+#back-button:active {
+    transform: scale(0.92);
+}
