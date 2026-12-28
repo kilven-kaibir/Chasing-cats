@@ -318,3 +318,22 @@ body {
     }
     
 }
+
+#guest-login{
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    padding: 8px 16px;
+    border: 1px solid var(--muted);
+    border-radius: 10px;
+    transition: all 0.3s ease;
+    
+}
+
+#guest-login:hover{
+    color: var(--primary);
+    border-color: var(--primary);
+    background: var(--input-bg);
+    
+}
