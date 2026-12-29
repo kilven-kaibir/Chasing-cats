@@ -10,7 +10,7 @@ import {
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
 const firebaseConfig = {
-    apiKey: "AIzaSyBMOkjBU3denYJyakwDiUVSCpEG0YtDLnc",
+    apiKey: "AIzaSyBMOkjBU3denYJyakwDiUVSCpEGY0tDLnc",
     authDomain: "kilven3mk.firebaseapp.com",
     projectId: "kilven3mk",
     storageBucket: "kilven3mk.firebasestorage.app",
