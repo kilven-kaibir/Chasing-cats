@@ -1,4 +1,3 @@
-
 import { auth } from "./firebase.js";
 
 import {
@@ -23,6 +22,7 @@ onAuthStateChanged(auth, function(user) {
     document.body.style.visibility = "visible";
 
     const adminScript = document.createElement("script");
+    adminScript.type = "module";
     adminScript.src = "admin.js";
     document.body.appendChild(adminScript);
 });
