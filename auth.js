@@ -1,3 +1,4 @@
+
 import { auth } from "./firebase.js";
 
 import {
@@ -6,6 +7,9 @@ import {
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 
 const profilePicture = document.getElementById("profile-picture");
+const adminMenuLink = document.getElementById("admin-menu-link");
+
+const ADMIN_UID = "vSLlqJXG1ifIFirrX5ikw92CQFg1";
 
 if (profilePicture) {
 
@@ -34,39 +38,46 @@ if (profilePicture) {
 
     });
 
-    onAuthStateChanged(auth, function(user) {
+}
 
-        if (user) {
+onAuthStateChanged(auth, function(user) {
 
-            profilePicture.textContent = "";
+    if (adminMenuLink) {
+        adminMenuLink.style.display =
+            user && user.uid === ADMIN_UID ? "block" : "none";
+    }
 
-            if (user.photoURL) {
+    if (!profilePicture) return;
 
-                const image = document.createElement("img");
+    if (user) {
 
-                image.src = user.photoURL;
-                image.alt = "صورة الحساب";
-                image.referrerPolicy = "no-referrer";
+        profilePicture.textContent = "";
 
-                profilePicture.appendChild(image);
+        if (user.photoURL) {
 
-            } else {
+            const image = document.createElement("img");
 
-                profilePicture.textContent = "👤";
+            image.src = user.photoURL;
+            image.alt = "صورة الحساب";
+            image.referrerPolicy = "no-referrer";
 
-            }
-
-            profilePicture.title = user.displayName || "حسابي";
-            profilePicture.setAttribute("aria-label", "تسجيل الخروج");
+            profilePicture.appendChild(image);
 
         } else {
 
             profilePicture.textContent = "👤";
-            profilePicture.title = "تسجيل الدخول";
-            profilePicture.setAttribute("aria-label", "تسجيل الدخول");
 
         }
 
-    });
+        profilePicture.title = user.displayName || "حسابي";
+        profilePicture.setAttribute("aria-label", "تسجيل الخروج");
 
-}
+    } else {
+
+        profilePicture.textContent = "👤";
+        profilePicture.title = "تسجيل الدخول";
+        profilePicture.setAttribute("aria-label", "تسجيل الدخول");
+
+    }
+
+});
