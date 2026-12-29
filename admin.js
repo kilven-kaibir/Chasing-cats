@@ -1,3 +1,12 @@
+import {
+    loadQuestionBank,
+    loadTestSettings,
+    migrateLocalQuestionBank,
+    saveQuestion,
+    removeQuestion,
+    saveTestSettings
+} from "./quiz-data.js";
+
 const adminSections = document.querySelectorAll(".admin-panel");
 const adminCards = document.getElementById("admin-sections");
 const sectionButtons = document.querySelectorAll("[data-section]");
@@ -45,9 +54,9 @@ const STORAGE_KEY = "academyQuestions";
 const TEST_STATUS_KEY = "academyTestEnabled";
 const ATTEMPTS_KEY = "quizAttempts";
 
-let questions = loadQuestions();
+let questions = [];
 let editingQuestionId = null;
-let testEnabled = localStorage.getItem(TEST_STATUS_KEY) === "true";
+let testEnabled = false;
 let currentAttemptId = null;
 
 function loadQuestions() {
@@ -926,6 +935,27 @@ function renderResults() {
     });
 }
 
-updateQuestionType();
-renderQuestions();
-updateTestAvailability();
+async function initializeAdmin() {
+    try {
+        await migrateLocalQuestionBank();
+
+        questions = await loadQuestionBank();
+
+        const settings = await loadTestSettings();
+        testEnabled = settings.enabled === true;
+
+        updateQuestionType();
+        renderQuestions();
+        updateTestAvailability();
+
+    } catch (error) {
+        console.error(error);
+
+        showMessage(
+            "حدث خطأ أثناء تحميل بنك الأسئلة من قاعدة البيانات.",
+            false
+        );
+    }
+}
+
+initializeAdmin();
