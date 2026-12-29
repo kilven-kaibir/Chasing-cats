@@ -291,42 +291,68 @@ function getQuestionData() {
     };
 }
 
-saveQuestionButton.addEventListener("click", function() {
+
+saveQuestionButton.addEventListener("click", async function() {
     const questionData = getQuestionData();
 
     if (!questionData) return;
 
-    let successMessage = "";
+    saveQuestionButton.disabled = true;
+    showMessage("جارٍ حفظ السؤال...");
 
-    if (editingQuestionId) {
-        const questionIndex = questions.findIndex(question => {
-            return question.id === editingQuestionId;
+    try {
+        let question;
+
+        if (editingQuestionId) {
+            const questionIndex = questions.findIndex(item => {
+                return item.id === editingQuestionId;
+            });
+
+            if (questionIndex === -1) {
+                showMessage("لم يتم العثور على السؤال المطلوب تعديله.", false);
+                return;
+            }
+
+            question = {
+                ...questions[questionIndex],
+                ...questionData
+            };
+
+        } else {
+            question = {
+                id: generateId(),
+                ...questionData
+            };
+        }
+
+        await saveQuestion(question);
+
+        const questionIndex = questions.findIndex(item => {
+            return item.id === question.id;
         });
 
         if (questionIndex === -1) {
-            showMessage("لم يتم العثور على السؤال المطلوب تعديله.", false);
-            return;
+            questions.push(question);
+        } else {
+            questions[questionIndex] = question;
         }
 
-        questions[questionIndex] = {
-            ...questions[questionIndex],
-            ...questionData
-        };
+        const successMessage = editingQuestionId
+    ? "تم تعديل السؤال بنجاح!"
+    : "تمت إضافة السؤال بنجاح!";
 
-        successMessage = "تم تعديل السؤال بنجاح!";
-    } else {
-        questions.push({
-            id: generateId(),
-            ...questionData
-        });
+renderQuestions();
+resetForm();
+updateTestAvailability();
+showMessage(successMessage);
 
-        successMessage = "تمت إضافة السؤال بنجاح!";
+    } catch (error) {
+        console.error(error);
+        showMessage("حدث خطأ أثناء حفظ السؤال في قاعدة البيانات.", false);
+
+    } finally {
+        saveQuestionButton.disabled = false;
     }
-
-    saveQuestions();
-    renderQuestions();
-    resetForm();
-    showMessage(successMessage);
 });
 
 cancelEditButton.addEventListener("click", resetForm);
@@ -434,64 +460,80 @@ function editQuestion(id) {
     });
 }
 
-function deleteQuestion(id) {
+
+async function deleteQuestion(id) {
     const confirmed = confirm("هل أنت متأكد من حذف هذا السؤال؟");
 
     if (!confirmed) return;
 
-    questions = questions.filter(question => question.id !== id);
+    try {
+        await removeQuestion(id);
 
-    saveQuestions();
-    renderQuestions();
+        questions = questions.filter(question => question.id !== id);
 
-    if (editingQuestionId === id) {
-        resetForm();
+        renderQuestions();
+
+        if (editingQuestionId === id) {
+            resetForm();
+        }
+
+        updateTestAvailability();
+
+        showMessage("تم حذف السؤال بنجاح!");
+
+    } catch (error) {
+        console.error(error);
+        showMessage("حدث خطأ أثناء حذف السؤال من قاعدة البيانات.", false);
     }
-
-    updateTestAvailability();
 }
 
-function updateTestAvailability() {
+async function updateTestAvailability() {
     const choiceCount = questions.filter(question => {
         return question.type === "choice";
     }).length;
-
+    
     const essayCount = questions.filter(question => {
         return question.type === "essay";
     }).length;
-
+    
     choiceQuestionsCount.textContent = choiceCount;
     essayQuestionsCount.textContent = essayCount;
-
+    
     const missingChoice = Math.max(0, 7 - choiceCount);
     const missingEssay = Math.max(0, 3 - essayCount);
-
+    
     const isReady = missingChoice === 0 && missingEssay === 0;
-
+    
     if (!isReady && testEnabled) {
-        testEnabled = false;
-        localStorage.setItem(TEST_STATUS_KEY, "false");
+        try {
+            await saveTestSettings(false);
+            testEnabled = false;
+        } catch (error) {
+            console.error(error);
+            testMessage.textContent = "تعذر إيقاف الاختبار في قاعدة البيانات.";
+            testMessage.style.color = "#D94141";
+        }
     }
-
+    
     toggleTestButton.disabled = !isReady;
-
+    
     if (!isReady) {
         let message = "الاختبار غير جاهز للتشغيل. ";
-
+        
         if (missingChoice > 0) {
             message += `أضف ${missingChoice} سؤال اختيار من متعدد. `;
         }
-
+        
         if (missingEssay > 0) {
             message += `أضف ${missingEssay} سؤالًا مقاليًا.`;
         }
-
+        
         testBankInfo.textContent = message;
     } else {
         testBankInfo.textContent =
             "بنك الأسئلة جاهز! يمكن تشغيل الاختبار الآن.";
     }
-
+    
     if (testEnabled) {
         testStatus.textContent = "الاختبار متاح للطلاب";
         testStatus.style.background = "rgba(33, 150, 83, 0.12)";
@@ -500,23 +542,23 @@ function updateTestAvailability() {
         testMessage.textContent = "الاختبار يعمل حاليًا.";
         testMessage.style.color = "#219653";
     } else {
-        testStatus.textContent = isReady
-            ? "الاختبار متوقف"
-            : "الاختبار غير جاهز";
-
+        testStatus.textContent = isReady ?
+            "الاختبار متوقف" :
+            "الاختبار غير جاهز";
+        
         testStatus.style.background = "rgba(217, 65, 65, 0.12)";
         testStatus.style.color = "#D94141";
         toggleTestButton.textContent = "تشغيل الاختبار";
-
-        testMessage.textContent = isReady
-            ? "يمكنك تشغيل الاختبار عندما تكون مستعدًا."
-            : "أكمل بنك الأسئلة أولًا.";
-
+        
+        testMessage.textContent = isReady ?
+            "يمكنك تشغيل الاختبار عندما تكون مستعدًا." :
+            "أكمل بنك الأسئلة أولًا.";
+        
         testMessage.style.color = "var(--muted)";
     }
 }
 
-toggleTestButton.addEventListener("click", function() {
+    toggleTestButton.addEventListener("click", async function() {
     const choiceCount = questions.filter(question => {
         return question.type === "choice";
     }).length;
@@ -530,11 +572,26 @@ toggleTestButton.addEventListener("click", function() {
         return;
     }
 
-    testEnabled = !testEnabled;
+    const newStatus = !testEnabled;
 
-    localStorage.setItem(TEST_STATUS_KEY, String(testEnabled));
+    toggleTestButton.disabled = true;
+    testMessage.textContent = "جارٍ تحديث حالة الاختبار...";
 
-    updateTestAvailability();
+    try {
+        await saveTestSettings(newStatus);
+
+        testEnabled = newStatus;
+        updateTestAvailability();
+
+    } catch (error) {
+        console.error(error);
+
+        testMessage.textContent = "حدث خطأ أثناء تحديث حالة الاختبار.";
+        testMessage.style.color = "#D94141";
+
+    } finally {
+        updateTestAvailability();
+    }
 });
 
 function renderCorrectionAttempts() {
